@@ -108,93 +108,221 @@
 </header>
 
 <h1>プライバシーポリシー</h1>
-<p class="updated">最終更新日: 2026年7月27日</p>
+<p class="updated">
+  最終更新日: 2026年7月28日<br>
+  変更履歴: 学習用データの送信機能が有効になったことに伴い全面改訂（初版: 2026年7月27日）
+</p>
 
 <p>TenpAI（以下「本アプリ」）における利用者情報の取り扱いについて、以下のとおり定めます。</p>
 
-<h2>1. 収集する情報</h2>
+<h2>1. 収集する情報の概要</h2>
 <div class="callout">
-  <p><strong>本アプリは、利用者の情報を収集・送信しません。</strong></p>
+  <p><strong>利用者が「学習用データ」画面で明示的に送信操作を行った場合に限り、
+  以下を開発者のサーバーへ送信します。</strong>それ以外の場面で、本アプリが情報を
+  外部へ送信することはありません。</p>
 </div>
-<p>本アプリには、外部サーバーへデータを送信する機能がありません。ネットワーク通信を行わない設計になっています。</p>
+<p>送信されるもの:</p>
+<ul>
+  <li>撮影した写真そのもの（送信を選んだものだけ）</li>
+  <li>検出した牌の位置と予測クラス</li>
+  <li>利用者が確定した手牌（未確定の場合は含まれません）</li>
+  <li>撮影日時・モデルとアプリのバージョン</li>
+  <li>端末内で生成される匿名の送信ID・撮影セッションID</li>
+</ul>
+<p>送信されないもの:</p>
+<ul>
+  <li>氏名・メールアドレス・電話番号・連絡先</li>
+  <li>位置情報（写真の EXIF に含まれる位置情報は、保存する時点で端末側で削除されます）</li>
+  <li>広告ID・端末固有の識別子（送信IDは本アプリが独自に生成する乱数で、他のアプリや
+    サービスとは共有されません）</li>
+  <li>利用状況の解析データ</li>
+</ul>
 
 <h2>2. カメラの利用について</h2>
 <p>本アプリは、麻雀の手牌を読み取る目的でカメラを使用します。</p>
 <ul>
   <li>撮影した写真の解析は、すべて利用者の端末内で行われます</li>
-  <li>写真が外部に送信されることはありません</li>
-  <li>カメラの利用には iOS の許可ダイアログでの同意が必要です。許可しない場合でも、手入力による解析機能は利用できます</li>
+  <li>写真が送信されるのは、後述の「学習用データ」画面で利用者が明示的に送信操作を
+    行った場合に限られます</li>
+  <li>カメラの利用には iOS の許可ダイアログでの同意が必要です。許可しない場合でも、
+    手入力による解析機能は利用できます</li>
 </ul>
 
 <h2>3. 端末内に保存されるデータ</h2>
 <p>利用者が「学習用データ」画面で保存設定を有効にした場合に限り、撮影した写真と読み取り結果が端末内に保存されます。</p>
 <ul>
   <li>この設定は初期状態では<strong>無効</strong>です</li>
-  <li>保存されたデータは端末内にのみ残り、自動的に外部へ送信されることはありません</li>
+  <li>保存する時点で、写真の EXIF（位置情報等）は端末側で削除されます</li>
+  <li>保存されたデータは端末内にのみ残り、<strong>自動的には</strong>送信されません</li>
   <li>iCloud バックアップの対象外として保存されます</li>
-  <li>「学習用データ」画面からいつでも全件削除できます</li>
+  <li>「学習用データ」画面からいつでも全件、または1件ずつ削除できます</li>
   <li>本アプリを削除すると、保存されたデータも同時に削除されます</li>
 </ul>
-<h2>4. 将来の送信機能について</h2>
-<p>本アプリの読み取り精度を高めるため、将来のバージョンで、保存されたデータを開発者へ送信できる機能を追加する予定です。現時点では実装されておらず、アプリ内のアップロードボタンは無効になっています。</p>
-<p>牌の読み取りモデルの学習には画像そのものが必要なため、この機能では<strong>撮影した写真そのものが送信対象になります</strong>。読み取り結果の座標データだけでは学習できないためです。</p>
-<p>実装にあたっては、以下を守ります。</p>
+
+<h2>4. 送信機能について</h2>
+<p>本アプリの読み取り精度を高めるため、利用者から提供いただいたデータを牌認識モデルの
+学習に使わせていただいています。牌の読み取りモデルの学習には画像そのものが必要なため、
+この機能では<strong>撮影した写真そのものが送信対象になります</strong>。読み取り結果の
+座標データだけでは学習できないためです。</p>
+<p>実装にあたって、以下を守っています。</p>
 <ul>
-  <li>送信は、利用者が明示的に操作した場合にのみ行います。自動送信は行いません</li>
-  <li>送信前に、何が送られるかを画面上で確認できるようにします</li>
-  <li>本ポリシーを改定し、変更内容を明示したうえで同意を求めます</li>
+  <li>送信は、利用者が明示的に操作した場合にのみ行われます。自動送信は行いません</li>
+  <li>送信前に、何が送られるかを1件ずつ画面上で確認し、個別に選んで送信できます</li>
+  <li>送信時には確認ダイアログを表示します</li>
 </ul>
-<p>雀卓の写真には、同席している方の手元や周囲の様子が写り込むことがあります。送信にご協力いただく際は、この点をご確認のうえご判断ください。</p>
+<p>雀卓の写真には、同席している方の手元や周囲の様子が写り込むことがあります。送信に
+ご協力いただく際は、この点をご確認のうえご判断ください。</p>
 
-<h2>5. 第三者への提供</h2>
-<p>本アプリは利用者の情報を取得しないため、第三者へ提供する情報はありません。</p>
+<h2>5. 保管先・保管期間</h2>
+<p>送信されたデータは Cloudflare, Inc. が提供するオブジェクトストレージ（R2）に保管します。
+保管場所が日本国外になる場合があります。</p>
+<p>認証は行っておらず、匿名の送信ID（端末内で生成される乱数）だけで管理しています。
+氏名・メールアドレス等と紐づけることはできません。</p>
+<p>送信されたデータは、開発者が学習データセットに取り込むまでの間（送信からおおむね
+1〜3ヶ月）保管した後、学習用データへの整形（アノテーション等）を行います。データ
+セット自体を第三者に公開することは、現時点では行っていません。行う場合は本ポリシーを
+改定します。</p>
 
-<h2>6. 解析ツール・広告</h2>
+<h2>6. 送信の取り消しについて</h2>
+<p>「学習用データ」画面から、送信済みデータの取り消しを行えます。認証の仕組みは
+ありませんが、送信ID（端末内で生成される乱数）を知っている端末からの操作である
+ことをもって、その端末が送信したデータの削除を認めています。</p>
+<p>「学習用データ」画面には送信IDの先頭部分を表示しています。アプリを削除してしまった
+後でも、この文字列が分かれば <a href="https://github.com/ktakada42">GitHub (@ktakada42)</a>
+までご連絡いただくことで削除を依頼できます。</p>
+<p>ただし、以下の場合は削除に応じられないことがあります。あらかじめご了承ください。</p>
+<ul>
+  <li>アプリの削除・再インストールにより送信IDが失われ、どのデータを送ったか
+    利用者自身でも再確認できなくなった場合</li>
+  <li>既に学習データセットへ取り込み・整形が完了している場合</li>
+  <li>既に学習を終えたモデルの重みからは、特定のデータの寄与だけを取り除くことは
+    技術的にできません</li>
+</ul>
+
+<h2>7. 第三者への提供</h2>
+<p>送信されたデータの保管に、前述の Cloudflare, Inc.（R2）を利用しています。これ以外に
+第三者へデータを提供することはありません。</p>
+
+<h2>8. 解析ツール・広告</h2>
 <p>本アプリは、アクセス解析ツールおよび広告配信サービスを一切利用していません。</p>
 
-<h2>7. 児童のプライバシー</h2>
-<p>本アプリは利用者の年齢にかかわらず、いかなる個人情報も収集しません。</p>
+<h2>9. 児童のプライバシー</h2>
+<p>本アプリは、氏名・連絡先等の個人情報を年齢にかかわらず収集しません。</p>
 
-<h2>8. 本ポリシーの変更</h2>
+<h2>10. 本ポリシーの変更</h2>
 <p>本ポリシーを変更する場合は、本ページ上で改定後の内容を公開します。</p>
 
-<h2>9. お問い合わせ</h2>
+<h2>11. お問い合わせ</h2>
 <p>本ポリシーに関するお問い合わせは <a href="https://github.com/ktakada42">GitHub (@ktakada42)</a> までご連絡ください。</p>
 
 <hr class="divider">
 
 <div class="en">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: July 27, 2026</p>
+<p class="updated">
+  Last updated: July 28, 2026<br>
+  Changelog: Fully revised now that the training-data upload feature is live (first published: July 27, 2026)
+</p>
 
-<h2>1. Information We Collect</h2>
-<p><strong>TenpAI does not collect or transmit any user information.</strong> The app has no functionality for sending data to external servers and performs no network communication.</p>
+<h2>1. Overview of What We Collect</h2>
+<p><strong>We send data to our server only when you explicitly choose to do so on the
+"Training Data" screen.</strong> Outside of that action, the app never sends anything
+externally.</p>
+<p>What gets sent:</p>
+<ul>
+  <li>The captured photo itself (only for items you choose to send)</li>
+  <li>Detected tile positions and predicted classes</li>
+  <li>The hand you confirmed (omitted if not confirmed)</li>
+  <li>Capture timestamp, model version, and app version</li>
+  <li>An anonymous, device-generated upload ID and capture session ID</li>
+</ul>
+<p>What never gets sent:</p>
+<ul>
+  <li>Your name, email address, phone number, or contact information</li>
+  <li>Location data (any location data embedded in a photo's EXIF is removed on-device
+    before the photo is even stored)</li>
+  <li>Advertising identifiers or device identifiers (the upload ID is a random value
+    generated by this app alone and is not shared with other apps or services)</li>
+  <li>Usage analytics</li>
+</ul>
 
 <h2>2. Camera Use</h2>
-<p>The app uses the camera to read mahjong tiles. All image analysis runs entirely on your device, and photos are never transmitted externally. Camera access requires your consent through the iOS permission dialog; if you decline, the manual tile entry features remain fully available.</p>
+<p>The app uses the camera to read mahjong tiles.</p>
+<ul>
+  <li>All image analysis runs entirely on your device</li>
+  <li>Photos are sent only when you explicitly choose to send them on the "Training Data"
+    screen described below</li>
+  <li>Camera access requires your consent through the iOS permission dialog; if you decline,
+    the manual tile entry features remain fully available</li>
+</ul>
 
 <h2>3. Data Stored on Your Device</h2>
-<p>Only if you explicitly enable the save setting on the "Training Data" screen will captured photos and recognition results be stored on your device. This setting is <strong>disabled by default</strong>. Stored data remains on your device only, is excluded from iCloud backup, can be deleted at any time from the same screen, and is removed when you delete the app.</p>
+<p>Only if you explicitly enable the save setting on the "Training Data" screen will captured photos and recognition results be stored on your device.</p>
+<ul>
+  <li>This setting is <strong>disabled by default</strong></li>
+  <li>EXIF data (such as location) is stripped from the photo on-device at the moment it is saved</li>
+  <li>Stored data stays on your device and is <strong>not sent automatically</strong></li>
+  <li>It is excluded from iCloud backup</li>
+  <li>You can delete it at any time from the same screen, individually or all at once</li>
+  <li>It is removed when you delete the app</li>
+</ul>
 
-<h2>4. Planned Upload Feature</h2>
-<p>To improve recognition accuracy, a future version is planned that will let you send saved data to the developer. It is not implemented yet, and the upload button in the app is disabled.</p>
-<p>Because training a tile recognition model requires the images themselves, <strong>this feature would transmit the captured photos</strong>. The bounding box coordinates alone cannot be used for training.</p>
-<p>When it ships, we commit to the following: transmission happens only through explicit user action and never automatically; you will be able to review exactly what is being sent beforehand; and this policy will be revised and your consent requested.</p>
-<p>Photos of a mahjong table may capture the hands or surroundings of other players present. Please take this into account when deciding whether to contribute.</p>
+<h2>4. The Upload Feature</h2>
+<p>To improve recognition accuracy, we use data you contribute to train the tile
+recognition model. Because training a tile detector requires the images themselves,
+<strong>this feature transmits the captured photos</strong>. The bounding box coordinates
+alone cannot be used for training.</p>
+<p>We commit to the following:</p>
+<ul>
+  <li>Transmission happens only through explicit user action; nothing is sent automatically</li>
+  <li>Before sending, you can review exactly what will be sent for each item individually
+    and choose which ones to include</li>
+  <li>A confirmation dialog is shown at the moment of sending</li>
+</ul>
+<p>Photos of a mahjong table may capture the hands or surroundings of other players present.
+Please take this into account when deciding whether to contribute.</p>
 
-<h2>5. Third-Party Sharing</h2>
-<p>Because the app collects no user information, there is nothing to share with third parties.</p>
+<h2>5. Storage Location and Retention</h2>
+<p>Uploaded data is stored using object storage (R2) provided by Cloudflare, Inc. The
+storage location may be outside Japan.</p>
+<p>We do not use authentication; data is managed solely by the anonymous upload ID
+generated on your device. It cannot be linked to your name, email, or other identity.</p>
+<p>Uploaded data is retained until the developer incorporates it into the training dataset
+(typically within one to three months of upload), at which point it is annotated and
+prepared for training. We do not currently publish the dataset itself to third parties;
+if that changes, this policy will be revised accordingly.</p>
 
-<h2>6. Analytics and Advertising</h2>
+<h2>6. Revoking a Submission</h2>
+<p>You can revoke previously uploaded data from the "Training Data" screen. There is no
+authentication mechanism, but knowledge of the upload ID (a device-generated random value)
+is treated as authorization to delete the data associated with it.</p>
+<p>The "Training Data" screen displays the first few characters of your upload ID. Even
+after deleting the app, if you have this string you can request deletion by contacting us
+via <a href="https://github.com/ktakada42">GitHub (@ktakada42)</a>.</p>
+<p>That said, we may be unable to honor a deletion request in the following cases:</p>
+<ul>
+  <li>If the app was deleted or reinstalled and the upload ID was lost, so that even you
+    can no longer identify which data was sent</li>
+  <li>If the data has already been incorporated into and annotated as part of the training
+    dataset</li>
+  <li>Once a model has finished training, it is not technically possible to remove the
+    contribution of any single piece of data from its weights</li>
+</ul>
+
+<h2>7. Third-Party Sharing</h2>
+<p>Uploaded data is stored with Cloudflare, Inc. (R2) as described above. We do not share
+data with any other third party.</p>
+
+<h2>8. Analytics and Advertising</h2>
 <p>The app uses no analytics tools and no advertising services.</p>
 
-<h2>7. Children's Privacy</h2>
-<p>The app collects no personal information from users of any age.</p>
+<h2>9. Children's Privacy</h2>
+<p>The app does not collect personal information such as your name or contact details, regardless of your age.</p>
 
-<h2>8. Changes to This Policy</h2>
+<h2>10. Changes to This Policy</h2>
 <p>Any changes to this policy will be published on this page.</p>
 
-<h2>9. Contact</h2>
+<h2>11. Contact</h2>
 <p>For questions about this policy, please contact us via <a href="https://github.com/ktakada42">GitHub (@ktakada42)</a>.</p>
 </div>
 
