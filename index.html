@@ -135,21 +135,30 @@
   <li>「学習用データ」画面からいつでも全件削除できます</li>
   <li>本アプリを削除すると、保存されたデータも同時に削除されます</li>
 </ul>
-<p>将来のバージョンで、利用者が明示的に操作した場合にのみデータを送信する機能を追加する可能性があります。その際は本ポリシーを改定し、送信前に利用者の同意を求めます。</p>
+<h2>4. 将来の送信機能について</h2>
+<p>本アプリの読み取り精度を高めるため、将来のバージョンで、保存されたデータを開発者へ送信できる機能を追加する予定です。現時点では実装されておらず、アプリ内のアップロードボタンは無効になっています。</p>
+<p>牌の読み取りモデルの学習には画像そのものが必要なため、この機能では<strong>撮影した写真そのものが送信対象になります</strong>。読み取り結果の座標データだけでは学習できないためです。</p>
+<p>実装にあたっては、以下を守ります。</p>
+<ul>
+  <li>送信は、利用者が明示的に操作した場合にのみ行います。自動送信は行いません</li>
+  <li>送信前に、何が送られるかを画面上で確認できるようにします</li>
+  <li>本ポリシーを改定し、変更内容を明示したうえで同意を求めます</li>
+</ul>
+<p>雀卓の写真には、同席している方の手元や周囲の様子が写り込むことがあります。送信にご協力いただく際は、この点をご確認のうえご判断ください。</p>
 
-<h2>4. 第三者への提供</h2>
+<h2>5. 第三者への提供</h2>
 <p>本アプリは利用者の情報を取得しないため、第三者へ提供する情報はありません。</p>
 
-<h2>5. 解析ツール・広告</h2>
+<h2>6. 解析ツール・広告</h2>
 <p>本アプリは、アクセス解析ツールおよび広告配信サービスを一切利用していません。</p>
 
-<h2>6. 児童のプライバシー</h2>
+<h2>7. 児童のプライバシー</h2>
 <p>本アプリは利用者の年齢にかかわらず、いかなる個人情報も収集しません。</p>
 
-<h2>7. 本ポリシーの変更</h2>
+<h2>8. 本ポリシーの変更</h2>
 <p>本ポリシーを変更する場合は、本ページ上で改定後の内容を公開します。</p>
 
-<h2>8. お問い合わせ</h2>
+<h2>9. お問い合わせ</h2>
 <p>本ポリシーに関するお問い合わせは <a href="https://github.com/ktakada42">GitHub (@ktakada42)</a> までご連絡ください。</p>
 
 <hr class="divider">
@@ -166,21 +175,26 @@
 
 <h2>3. Data Stored on Your Device</h2>
 <p>Only if you explicitly enable the save setting on the "Training Data" screen will captured photos and recognition results be stored on your device. This setting is <strong>disabled by default</strong>. Stored data remains on your device only, is excluded from iCloud backup, can be deleted at any time from the same screen, and is removed when you delete the app.</p>
-<p>A future version may add the ability to upload this data, but only through explicit user action. If that happens, this policy will be updated and your consent will be requested beforehand.</p>
 
-<h2>4. Third-Party Sharing</h2>
+<h2>4. Planned Upload Feature</h2>
+<p>To improve recognition accuracy, a future version is planned that will let you send saved data to the developer. It is not implemented yet, and the upload button in the app is disabled.</p>
+<p>Because training a tile recognition model requires the images themselves, <strong>this feature would transmit the captured photos</strong>. The bounding box coordinates alone cannot be used for training.</p>
+<p>When it ships, we commit to the following: transmission happens only through explicit user action and never automatically; you will be able to review exactly what is being sent beforehand; and this policy will be revised and your consent requested.</p>
+<p>Photos of a mahjong table may capture the hands or surroundings of other players present. Please take this into account when deciding whether to contribute.</p>
+
+<h2>5. Third-Party Sharing</h2>
 <p>Because the app collects no user information, there is nothing to share with third parties.</p>
 
-<h2>5. Analytics and Advertising</h2>
+<h2>6. Analytics and Advertising</h2>
 <p>The app uses no analytics tools and no advertising services.</p>
 
-<h2>6. Children's Privacy</h2>
+<h2>7. Children's Privacy</h2>
 <p>The app collects no personal information from users of any age.</p>
 
-<h2>7. Changes to This Policy</h2>
+<h2>8. Changes to This Policy</h2>
 <p>Any changes to this policy will be published on this page.</p>
 
-<h2>8. Contact</h2>
+<h2>9. Contact</h2>
 <p>For questions about this policy, please contact us via <a href="https://github.com/ktakada42">GitHub (@ktakada42)</a>.</p>
 </div>
 
